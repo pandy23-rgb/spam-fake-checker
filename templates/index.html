@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spam & Fake Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    pre {
+      background: #eee;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>🕵️ Real-Time Spam & Fake Info Checker</h2>
+  <form id="checkForm">
+    <label>📞 Phone Number:</label>
+    <input type="text" id="phone" placeholder="+911234567890" />
+
+    <label>📍 Address / Village / City:</label>
+    <input type="text" id="location" placeholder="E.g. Hyderabad, Telangana" />
+
+    <label>🌐 Website:</label>
+    <input type="text" id="website" placeholder="E.g. example.com" />
+
+    <button type="submit">Check Now</button>
+  </form>
+
+  <pre id="resultBox"></pre>
+
+  <script>
+    document.getElementById('checkForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      document.getElementById('resultBox').textContent = "🧪 Checking... please wait...";
+      
+      const phone = document.getElementById('phone').value;
+      const location = document.getElementById('location').value;
+      const website = document.getElementById('website').value;
+
+      const response = await fetch('/check', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ phone, location, website })
+      });
+
+      const data = await response.json();
+      document.getElementById('resultBox').textContent =
+        (data.phone_result || '') + '\n\n' +
+        (data.location_result || '') + '\n\n' +
+        (data.website_result || '');
+    });
+  </script>
+</body>
+</html>
+
+

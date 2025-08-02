@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: spam-fake-checker
+    env: python
+    buildCommand: ""
+    startCommand: gunicorn app:app
+    envVars:
+      - key: NUMVERIFY_API_KEY
+        value: 4e697773f6e572ddbbfa926094fa0ae2
+
